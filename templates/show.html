@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Research Hub — Submissions</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:#f6f8fa; color:#222; padding:28px; }
+    .card { background: #fff; border-radius:8px; padding:18px; box-shadow: 0 6px 18px rgba(20,20,30,0.06); max-width:980px; margin:0 auto; }
+    h1 { margin-top:0; font-size:20px; color:#111; }
+    .upload-list { margin-top:14px; }
+    .file { padding:8px 10px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; font-family:monospace; }
+    .search { margin-top:16px; display:flex; gap:8px; }
+    input[type="text"] { flex:1; padding:8px 10px; border-radius:6px; border:1px solid #ddd; }
+    button { padding:8px 12px; border-radius:6px; border: none; background:#0b6cff; color:#fff; cursor:pointer; }
+    .notice { font-size:13px; color:#555; margin-top:10px; }
+    .result { margin-top:14px; padding:12px; background:#fafafa; border-radius:6px; border:1px dashed #e6e6e6; font-family:monospace; white-space:pre-wrap; }
+    small.hint { color:#777; display:block; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Project Submissions</h1>
+    <p class="notice">This page lists currently stored submissions. You can search for a file by name below — note: We will manually review the submissions, until then its non-accessible.</p>
+
+    <div class="upload-list">
+      <strong>Stored files</strong>
+      {% if files %}
+        {% for f in files %}
+          <div class="file"><span>{{ f }}</span><span>{{ stats.get(f, '') }}</span></div>
+        {% endfor %}
+      {% else %}
+        <div class="file"><span>(no files)</span></div>
+      {% endif %}
+    </div>
+
+    <form method="post" class="search" action="{{ url_for('show') }}">
+      <input name="q" type="text" placeholder="Search filename (e.g. report.pdf)" autocomplete="off" />
+      <button type="submit">Check</button>
+    </form>
+    <small class="hint">Tip: searches are resolved by the server against the project workspace.</small>
+    {% if search_result %}
+      <div class="result">{{ search_result|safe }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ username }}</h1>
+
+<p>In Development</p>
+
+<div class="admin-panel-box">
+    <p>System Status: <span style="color:#1abc9c;">OK</span></p>
+    <p>Uploads Directory: Active</p>
+    <p>Current Users: 1 (you)</p>
+</div>
+
+<style>
+    .admin-panel-box {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #000;
+        max-width: 400px;
+    }
+</style>
+{% endblock %}

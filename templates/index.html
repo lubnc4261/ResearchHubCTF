@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Home | Research Hub{% endblock %}
+
+{% block content %}
+<h1>Welcome to Research Hub</h1>
+
+<br>
+<p>At ResearchHub, we believe everyone has something valuable to offer. We welcome all—whether you're an experienced researcher or just someone curious about the world—to join us in our mission. Your thoughts and ideas can play a big part in advancing research for the greater good. By working together, we can tackle important challenges and come up with new solutions that help our communities. So come on board and be part of something meaningful!</p>
+<br>
+
+<div class="research-item">
+    <img src="{{ url_for('static', filename='images/image1.jpg') }}" alt="Research 1">
+    <div class="text">
+        <p>Our team of talented researchers has the skills and creativity to come up with a variety of smart solutions. With their deep knowledge and experience, there's almost nothing we can’t figure out and create. We’re dedicated to exploring new ideas and turning them into real projects.</p>
+        <p class="attribution">
+            Photo by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/34402227@N03/7222789564">U.S. Army Combat Capabilities Development Command</a> is licensed under
+            <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/?ref=openverse">CC BY-SA 2.0</a>
+        </p>
+    </div>
+</div>
+
+<div class="research-item">
+    <img src="{{ url_for('static', filename='images/image2.jpg') }}" alt="Research 2">
+    <div class="text">
+        <p>Our organization has a fantastic range of resources that help our team achieve great results. From the latest technologies to useful research tools, we have what we need to get the job done. By using these assets, we can explore different options and provide solutions that really meet our clients' needs.</p>
+        <p class="attribution">
+            Photo by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/34402227@N03/7336851040">U.S. Army Combat Capabilities Development Command</a> is licensed under
+            <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/?ref=openverse">CC BY-SA 2.0</a>
+        </p>
+    </div>
+</div>
+
+<div class="research-item">
+    <img src="{{ url_for('static', filename='images/image3.jpg') }}" alt="Research 3">
+    <div class="text">
+        <p>We put a strong focus on research ethics in everything we do. By staying attentive to ethical standards, we make sure our work is done responsibly and with integrity. We're dedicated to protecting participants’ rights, being transparent, and following the best practices in research.</p>
+        <p class="attribution">
+            Photo by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/13518023@N03/14592386702">michaelseangallagher</a> is licensed under
+            <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/?ref=openverse">CC BY-SA 2.0</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

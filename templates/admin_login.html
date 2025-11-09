@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<h1>Admin Access</h1>
+
+<div class="admin-box">
+    <form method="post">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+        {% if message %}
+        <p class="error">{{ message }}</p>
+        {% endif %}
+    </form>
+</div>
+
+<style>
+    .admin-box {
+        max-width: 300px;
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #000;
+    }
+    label { display:block; margin-top:10px; }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: none;
+        background: #2b2b2b;
+        color: white;
+    }
+    button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 10px;
+        background: #1abc9c;
+        color: #111;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .error { color: #ff6b6b; margin-top: 10px; }
+</style>
+{% endblock %}

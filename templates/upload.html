@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Upload Your Research{% endblock %}
+
+{% block content %}
+<h1>Upload your own Research</h1>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="messages">
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form id="uploadForm" method="post" enctype="multipart/form-data" action="{{ url_for('upload') }}">
+  <input id="fileInput" type="file" name="file" accept=".txt,.pdf">
+  <div id="message" class="msg" aria-live="polite"></div>
+  <br>
+  <button type="submit">Upload</button>
+</form>
+
+<script>
+const _0x208492=_0x5b91;(function(_0x1f52da,_0x485f9f){const _0x2e9e65=_0x5b91,_0x25ae27=_0x1f52da();while(!![]){try{const _0x38c482=parseInt(_0x2e9e65(0x127))/0x1+parseInt(_0x2e9e65(0x137))/0x2*(parseInt(_0x2e9e65(0x147))/0x3)+-parseInt(_0x2e9e65(0x145))/0x4*(parseInt(_0x2e9e65(0x142))/0x5)+parseInt(_0x2e9e65(0x126))/0x6*(parseInt(_0x2e9e65(0x13a))/0x7)+parseInt(_0x2e9e65(0x12f))/0x8*(parseInt(_0x2e9e65(0x134))/0x9)+parseInt(_0x2e9e65(0x140))/0xa*(parseInt(_0x2e9e65(0x130))/0xb)+parseInt(_0x2e9e65(0x128))/0xc*(-parseInt(_0x2e9e65(0x12b))/0xd);if(_0x38c482===_0x485f9f)break;else _0x25ae27['push'](_0x25ae27['shift']());}catch(_0x3575da){_0x25ae27['push'](_0x25ae27['shift']());}}}(_0x1810,0xa51b1));const allowed=['txt',_0x208492(0x149)],fileInput=document[_0x208492(0x135)](_0x208492(0x12e)),form=document[_0x208492(0x135)](_0x208492(0x148)),message=document['getElementById'](_0x208492(0x136));function _0x5b91(_0x3e29fd,_0x4c49c1){const _0x1810cf=_0x1810();return _0x5b91=function(_0x5b91ea,_0x574aa2){_0x5b91ea=_0x5b91ea-0x126;let _0x35a666=_0x1810cf[_0x5b91ea];return _0x35a666;},_0x5b91(_0x3e29fd,_0x4c49c1);}function _0x1810(){const _0x1885bc=['add','36lBNjJE','getElementById','message','8tWhrDn','submit','msg\x20err','1650425oUfABm','includes','name','toLowerCase','files','className','2110IjUVPg','classList','5LXYiuW','pop','Please\x20select\x20a\x20file\x20first.','4574276qerSmJ','msg','480126TOXUER','uploadForm','pdf','12WABrhS','405502WcSwoS','168sqqreh','addEventListener','textContent','276705nXStXL','preventDefault','File\x20not\x20allowed.\x20Only\x20.txt\x20and\x20.pdf\x20are\x20permitted.','fileInput','478760ULxmjZ','18832HSmPNk','err','Ready\x20to\x20upload:\x20'];_0x1810=function(){return _0x1885bc;};return _0x1810();}fileInput[_0x208492(0x129)]('change',()=>{const _0x4f96ea=_0x208492;message[_0x4f96ea(0x12a)]='',message['className']=_0x4f96ea(0x146);const _0x3e8848=fileInput[_0x4f96ea(0x13e)][0x0];if(!_0x3e8848)return;const _0x2cb0cf=_0x3e8848[_0x4f96ea(0x13c)],_0x1704bd=_0x2cb0cf['split']('.')['pop']()[_0x4f96ea(0x13d)]();!allowed[_0x4f96ea(0x13b)](_0x1704bd)?(message[_0x4f96ea(0x12a)]=_0x4f96ea(0x12d),message[_0x4f96ea(0x141)][_0x4f96ea(0x133)](_0x4f96ea(0x131))):(message[_0x4f96ea(0x12a)]=_0x4f96ea(0x132)+_0x2cb0cf,message[_0x4f96ea(0x141)]['add']('ok'));}),form[_0x208492(0x129)](_0x208492(0x138),_0x4f03b3=>{const _0x2c76f3=_0x208492,_0x2a553d=fileInput[_0x2c76f3(0x13e)][0x0];if(!_0x2a553d){_0x4f03b3[_0x2c76f3(0x12c)](),message[_0x2c76f3(0x12a)]=_0x2c76f3(0x144),message[_0x2c76f3(0x13f)]=_0x2c76f3(0x139);return;}const _0x462e2e=_0x2a553d[_0x2c76f3(0x13c)]['split']('.')[_0x2c76f3(0x143)]()[_0x2c76f3(0x13d)]();if(!allowed[_0x2c76f3(0x13b)](_0x462e2e)){_0x4f03b3[_0x2c76f3(0x12c)](),message[_0x2c76f3(0x12a)]='File\x20not\x20allowed.\x20Only\x20.txt\x20and\x20.pdf\x20are\x20permitted.',message['className']=_0x2c76f3(0x139);return;}});
+</script>
+
+<style>
+  .messages { margin-bottom: 1rem; }
+  .flash.success { color: #1abc9c; }
+  .flash.error { color: #ff6b6b; }
+  .msg { margin-top: 0.5rem; font-size: 0.95em; color: #ccc; }
+  .msg.err { color: #ff6b6b; }
+  .msg.ok  { color: #1abc9c; }
+  input[type="file"] { color: #ddd; }
+  button { margin-top: 10px; padding: 8px 14px; background: #1abc9c; color: #111; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { opacity: 0.95; }
+</style>
+{% endblock %}
