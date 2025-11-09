@@ -111,7 +111,7 @@ sqlitebrowser database.db
 use: 
 
 ```
-ssh junior@10.10.150.36 to connect 
+ssh junior@10.10.150.36
 
 ```
 - Inside juniors home directory we get the junior flag
